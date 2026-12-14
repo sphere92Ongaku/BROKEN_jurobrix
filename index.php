@@ -2,10 +2,10 @@
 require_once($_SERVER["DOCUMENT_ROOT"]."/api/web/config.php");
 require_once($_SERVER["DOCUMENT_ROOT"]."/api/web/header.php");
 $errorMsg = null;
-if($_SERVER["REQUEST_METHOD"] === "POST"  && $auth == false && isset($_REQUEST["csrf_token"])) {
-    if(CSRF::check($_REQUEST["csrf_token"])) {
-    $username = htmlspecialchars($_REQUEST['text']);
-    $password = htmlspecialchars($_REQUEST['password']);
+if($_SERVER["REQUEST_METHOD"] === "POST"  && $auth == false && isset($_POST["csrf_token"])) {
+    if(CSRF::check($_POST["csrf_token"])) {
+    $username = trim((string)($_POST['text'] ?? ''));
+    $password = (string)($_POST['password'] ?? '');
 
     if (empty($username) || empty($password)) {
       $errorMsg = "<div style='color:red; text-align:center;'>Username or password incorrect</div>";
@@ -70,7 +70,7 @@ $expiretime = date('Y-m-d H:i:s', $time + (7 * 24 * 60 * 60));
 						<div class="AspNet-Login">
 							<div class="AspNet-Login-UserPanel">
 							<label for="ctl00_cphGOLDBLOX_rbxLoginView_lvLoginView_lSignIn_UserName" id="ctl00_cphGOLDBLOX_rbxLoginView_lvLoginView_lSignIn_UserNameLabel" class="Label">Character Name</label>
-                <input name="text" type="text" id="ctl00_cphGOLDBLOX_rbxLoginView_lvLoginView_lSignIn_UserName" tabindex="1"  value='<?php if(!empty($errorMsg)) { ?><?php echo $username ?><?php } ?>'class="Text">
+                <input name="text" type="text" id="ctl00_cphGOLDBLOX_rbxLoginView_lvLoginView_lSignIn_UserName" tabindex="1"  value='<?php if(!empty($errorMsg)) { ?><?php echo htmlspecialchars($username ?? "", ENT_QUOTES, "UTF-8"); ?><?php } ?>'class="Text">
               </div>
              
               <div class="AspNet-Login-PasswordPanel">
