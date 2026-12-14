@@ -207,7 +207,7 @@ if (isset($_COOKIE["GOLDBLOSECURITY"])) {
         }
     }
 }
-if($_USER['filter'] == 0 && $auth == true) {
+if ($auth && isset($_USER['filter']) && (int)$_USER['filter'] === 0) {
  $filterenabled = false;   
 } else { 
   $filterenabled = true;     
@@ -216,13 +216,12 @@ if($_USER['filter'] == 0 && $auth == true) {
 if(!$local) {
     $ip = $_SERVER['REMOTE_ADDR'] ?? ''; 
     function isVPN($ip) {
-    try{
-        if(in_array($ip, file($_SERVER["DOCUMENT_ROOT"]."/api/web/vpns.txt", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)))
-            return true;
-        return false;
-    } catch(Exception $e) {
+    $listPath = $_SERVER["DOCUMENT_ROOT"] . "/api/web/vpns.txt";
+    if (!is_file($listPath) || !is_readable($listPath)) {
         return false;
     }
+    $blockedIps = file($listPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    return is_array($blockedIps) && in_array($ip, $blockedIps, true);
 }
 if(isVPN($ip)) {
 echo('VPNS are not allowed.');
@@ -285,7 +284,7 @@ $unreadmsg = $q->rowCount();
 if ($_USER['BC'] == "BuildersClub" && $_USER['next_bc_reward'] < time()) {
         $bcdailyreward = 15;
         $bcnextrew = time() + 86400;
-        $stmt = $con->prepare("UPDATE users SET `GOLDBUX` = `GOLDBUX` + :bcdailyreward, `next_bc_reward` = :bcnextrew WHERE id = :userId");
+        $q = $con->prepare("UPDATE users SET `GOLDBUX` = `GOLDBUX` + :bcdailyreward, `next_bc_reward` = :bcnextrew WHERE id = :userId");
         $q->bindParam(':bcdailyreward', $bcdailyreward, PDO::PARAM_INT);
         $q->bindParam(':bcnextrew', $bcnextrew, PDO::PARAM_INT);
         $q->bindParam(':userId', $_USER['id'], PDO::PARAM_INT);
