@@ -1,7 +1,6 @@
-<?php if (isset($_REQUEST['key']) && $_REQUEST['key'] == "sigmarizzilovemybeb") {
-setcookie('skibidi', 'bussy', time() + (10 * 365 * 24 * 60 * 60), '/');
-exit("Success");   
-} else {
-exit("invaild bypass key");
-}
-?>
+<?php
+// Maintenance access is managed through the database by the site operator.
+// The old public hardcoded bypass key has been retired.
+http_response_code(410);
+header('Content-Type: text/plain; charset=utf-8');
+exit("Maintenance bypass has been disabled. Contact the site administrator.");
