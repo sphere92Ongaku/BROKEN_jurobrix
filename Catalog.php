@@ -453,4 +453,5 @@ $favorites = $favoritese->rowCount();
   <div style="clear: both;"/>
 </div>
     </div>
+<?php } ?>
 <?php include 'api/web/footer.php'; ?>
