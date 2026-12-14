@@ -1,7 +1,7 @@
 <?php
 require ("api/web/header.php");
 
-?><title>GOLDBLOX - Badges</title>
+?><title>JyroBrix - Badges</title>
 
 	
 <style>#BadgesContainer {
