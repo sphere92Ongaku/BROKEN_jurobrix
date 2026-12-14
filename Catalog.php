@@ -283,7 +283,9 @@ $currentResults = array_slice($results, $offset, $resultsperpage);
     <?php if($page > 1){if($numberofpages > 0){?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Catalog.aspx?m=<?=($mthing3);?>&c=<?=($bthing);?>&p=<?=$page -1;?>"><span class="NavigationIndicators"><<</span> Previous</a><?}}?>
       <span id="ctl00_cphGoldblox_rbxGames_HeaderPagerLabel">Page <?=$page;?> of <?=$numberofpages;?>:</span>
       
-      <?php if($page < $numberofpages){?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Catalog.aspx?m=<?=($mthing3);?>&c=<?=($bthing);?>&p=<?=$page +1;?>">Next <span class="NavigationIndicators">&gt;&gt;</span></a><?}?>
+      <?php if ($page < $numberofpages): ?>
+        <a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Catalog.aspx?m=<?= htmlspecialchars($mthing3, ENT_QUOTES, 'UTF-8'); ?>&amp;c=<?= htmlspecialchars($bthing, ENT_QUOTES, 'UTF-8'); ?>&amp;p=<?= $page + 1; ?>">Next <span class="NavigationIndicators">&gt;&gt;</span></a>
+      <?php endif; ?>
     </div>
     <table id="ctl00_cphGoldblox_rbxCatalog_AssetsDataList" cellspacing="0" align="Center" border="0" width="610">
 <?php
@@ -432,7 +434,9 @@ $favorites = $favoritese->rowCount();
 </table>
     <div id="ctl00_cphGoldblox_rbxCatalog_FooterPagerPanel" class="FooterPager">
       
-      <?php if($page > 1){if($numberofpages > 0){?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Catalog.aspx?m=<?=($mthing3);?>&c=<?=($bthing);?>&p=<?=$page -1;?>"><span class="NavigationIndicators"><<</span> Previous</a><?}}?>
+      <?php if ($page > 1 && $numberofpages > 0): ?>
+        <a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Catalog.aspx?m=<?= htmlspecialchars($mthing3, ENT_QUOTES, 'UTF-8'); ?>&amp;c=<?= htmlspecialchars($bthing, ENT_QUOTES, 'UTF-8'); ?>&amp;p=<?= $page - 1; ?>"><span class="NavigationIndicators">&lt;&lt;</span> Previous</a>
+      <?php endif; ?>
       <span id="ctl00_cphGoldblox_rbxGames_HeaderPagerLabel">Page <?=$page;?> of <?=$numberofpages;?>:</span>
       
       <?php if($page < $numberofpages){?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Catalog.aspx?m=<?=($mthing3);?>&c=<?=($bthing);?>&p=<?=$page +1;?>">Next <span class="NavigationIndicators">&gt;&gt;</span></a><?}?>
