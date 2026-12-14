@@ -346,7 +346,7 @@ if ($fapshittroll->rowCount() != 0) {
           <?php if ($game['description'] != "") { ?><div>
               <div id="DescriptionLabel">Description:</div>
               <div id="Description" style="width:auto;"><?=nl2br($game['description']); ?></div>
-            </div><? } ?>
+            </div><?php } ?>
          
               </center>
              <center>
