@@ -1,0 +1,70 @@
+# Local development stack for jurobrix. See DOCKER.md.
+# Everything here is for your own computer only: do NOT use these passwords
+# or keys anywhere public.
+name: jurobrix
+
+services:
+  web:
+    build: .
+    ports:
+      # Only reachable from your own computer.
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./:/var/www/html
+      - keys:/keys
+    environment:
+      DB_SERVER: db
+      DB_USERNAME: jurobrix
+      DB_PASSWORD: jurobrix_dev_only
+      DB_NAME: jurobrix
+      # A throwaway signing key is generated into this volume on first start.
+      SIGNING_KEY_PATH: /keys/PrivateKey.pem
+      # Google's public reCAPTCHA test keys: the widget always passes.
+      RECAPTCHA_SITE_KEY: 6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
+      RECAPTCHA_SECRET: 6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe
+      # Optional: set to post site events to a Discord webhook (empty = off).
+      DISCORD_WEBHOOK_URL: ""
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    # 5.7 matches the server the schema dump came from.
+    image: mysql:5.7
+    platform: linux/amd64
+    # Lenient SQL mode: the app inserts rows without filling every column.
+    command: >-
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --sql-mode=NO_ENGINE_SUBSTITUTION
+    environment:
+      MYSQL_DATABASE: jurobrix
+      MYSQL_USER: jurobrix
+      MYSQL_PASSWORD: jurobrix_dev_only
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - dbdata:/var/lib/mysql
+      # Scripts in this folder run once, the first time the database is created.
+      - ./database/database.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./docker/seed-dev.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  # Optional database viewer: docker compose --profile tools up
+  phpmyadmin:
+    image: phpmyadmin:5
+    profiles: ["tools"]
+    ports:
+      - "127.0.0.1:8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+
+volumes:
+  dbdata:
+  keys:

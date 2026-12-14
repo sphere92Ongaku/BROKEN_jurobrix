@@ -3,3 +3,9 @@ api/web/config.local.php
 *.pem
 *.key
 .env
+
+# Folders the app creates at runtime (the Docker dev setup makes them too)
+Thumbs/USERS/
+Thumbs/CATALOG/
+asset/realassetfrfr/*
+!asset/realassetfrfr/.htaccess

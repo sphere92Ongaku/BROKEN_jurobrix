@@ -229,7 +229,7 @@ unset($con);
                 <div></div>
                 <div></div>
               </div>
-              <div class="g-recaptcha" data-sitekey="6Lf7ONkpAAAAAOLEVigMncOT1N9FiN9adLko-k12"></div>
+              <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars(jb_secret('RECAPTCHA_SITE_KEY', '6Lf7ONkpAAAAAOLEVigMncOT1N9FiN9adLko-k12')) ?>"></div>
             </fieldset>
           </div>
           <div class="Confirm">
