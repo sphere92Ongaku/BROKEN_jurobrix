@@ -2,11 +2,11 @@
 
 
 
-![enter image description here](https://raw.githubusercontent.com/miikart/rbx09-latest/refs/heads/main-src/images/GOLDBLOX.png)
+![enter image description here](images/GOLDBLOX.png)
 
 
 
-> Jyroblocks is an old roblox revival. ok? still in developtment
+> jurobrix is an old roblox revival. ok? still in developtment
 bye! -copy<br>
 # Wiki 
 >   Located at https://rendycommunity.my.canva.site/jurobrix/
