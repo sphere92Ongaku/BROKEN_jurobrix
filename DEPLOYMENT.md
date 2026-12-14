@@ -8,9 +8,18 @@ JUROBRIX is a legacy Roblox-style revival project. Keep the existing page layout
 2. Import `database/fresh.sql` into that empty database. **This script drops tables with matching names. Never import it into a database that contains data you need.**
 3. Configure the environment variables below in the hosting control panel. Do not commit a real `.env` file or paste passwords into source code.
 4. Make sure the web server uses HTTPS and points its document root at the project root.
-5. Confirm that the PHP runtime has PDO MySQL, MySQLi, OpenSSL, JSON, and the extensions required by the bundled application.
+5. Use a supported PHP 8.2+ runtime with PDO MySQL, MySQLi, OpenSSL, JSON, and the extensions required by the bundled application. Enable Apache `mod_rewrite` and allow the project `.htaccess` rules, or translate those rules into the hosting provider's web-server configuration.
 6. Configure the reCAPTCHA keys before enabling public registration.
 7. Test registration, login, logout, avatar thumbnails, catalog browsing, inventory, messaging, and game joining on a staging copy before opening the site.
+
+## Build checks
+
+GitHub Actions runs two checks on pushes and pull requests targeting `main-src`:
+
+- PHP 8.2 syntax lint for first-party PHP files (the bundled WordPress and dependency trees are excluded).
+- A fresh MySQL 5.7.44 import of `database/fresh.sql`, followed by checks for the core application tables.
+
+The application is PHP-based and has no frontend compilation step or Composer manifest at the repository root. A green build confirms PHP syntax and that the fresh SQL bootstrap imports; it does **not** prove every legacy page, game client, external API, or live-host setting works.
 
 ## Environment variables
 
@@ -30,7 +39,7 @@ Optional Discord notifications:
 
 - `JUROBRIX_DISCORD_WEBHOOK_URL`
 
-The application does not automatically load `.env` files. Set variables using the hosting provider's environment/secrets interface or a private server-level configuration.
+The application does not automatically load `.env` files. Set variables using the hosting provider's environment/secrets interface or a private server-level configuration. The checked-in `.env.example` is documentation only; copying it to `.env` does not configure PHP by itself.
 
 ## Fresh database notes
 
