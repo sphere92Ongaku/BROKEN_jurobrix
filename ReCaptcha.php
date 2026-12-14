@@ -1,6 +1,6 @@
 <?php
-$siteKey = "aaaaaaaa";
-$secret = "aaaaaaaaaa";
+$siteKey = getenv('JUROBRIX_RECAPTCHA_SITE_KEY') ?: '';
+$secret = getenv('JUROBRIX_RECAPTCHA_SECRET_KEY') ?: '';
 /**
  * This is a PHP library that handles calling reCAPTCHA.
  *    - Documentation and latest version
