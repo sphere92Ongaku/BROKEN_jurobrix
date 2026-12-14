@@ -127,8 +127,9 @@ $source3 = $_SERVER["DOCUMENT_ROOT"] . "/images/prerendersquare.png";
 $destination3 = $_SERVER["DOCUMENT_ROOT"] . "/Thumbs/USERS/" . $newUserId . "-square.png";
 $copySuccess1 = copy($source, $destination);
 $copySuccess2 = copy($source2, $destination2);
+$copySuccess3 = copy($source3, $destination3);
 
-if (!$copySuccess1 || !$copySuccess2 || !$copySuccess2) {
+if (!$copySuccess1 || !$copySuccess2 || !$copySuccess3) {
     echo "<div style='color:red; text-align:right;'>Oops! Something went wrong. Please try again later.</div>";
             } else {
               
