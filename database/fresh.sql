@@ -54,7 +54,8 @@ SET FOREIGN_KEY_CHECKS = 1;
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Fresh JUROBRIX database. MySQL 8.0+ / MariaDB 10.6+.
+-- Fresh JUROBRIX database bootstrap based on the project's legacy MySQL 5.7 schema.
+-- Import ONLY into a newly created, empty database. This script drops same-named tables.
 --
 
 -- --------------------------------------------------------
