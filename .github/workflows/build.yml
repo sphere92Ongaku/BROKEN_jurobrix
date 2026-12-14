@@ -1,0 +1,82 @@
+name: JUROBRIX build checks
+
+on:
+  push:
+    branches: ["main-src"]
+  pull_request:
+    branches: ["main-src"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: PHP syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: none
+          coverage: none
+
+      - name: Lint first-party PHP files
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do
+            php -l "$file"
+            count=$((count + 1))
+          done < <(find . -type f -name '*.php' \
+            -not -path './.git/*' \
+            -not -path './vendor/*' \
+            -not -path './blog/*' \
+            -print0)
+          echo "Successfully linted $count first-party PHP files."
+
+  fresh-database:
+    name: Fresh database bootstrap
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:5.7.44
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-password
+          MYSQL_DATABASE: jurobrix
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Import fresh database
+        env:
+          MYSQL_PWD: ci-root-password
+        run: mysql --host=127.0.0.1 --user=root jurobricks < database/fresh.sql
+
+      - name: Verify required application tables
+        env:
+          MYSQL_PWD: ci-root-password
+        shell: bash
+        run: |
+          set -euo pipefail
+          for table in users sessions sitesettings badges badgesowned catalog friends messages; do
+            found=$(mysql --batch --skip-column-names --host=127.0.0.1 --user=root jurobricks \
+              -e "SHOW TABLES LIKE '$table'")
+            if [[ "$found" != "$table" ]]; then
+              echo "Missing required table: $table" >&2
+              exit 1
+            fi
+          done
+          echo "Fresh database contains the required core tables."
