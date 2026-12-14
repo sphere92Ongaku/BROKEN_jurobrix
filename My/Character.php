@@ -1,5 +1,5 @@
 <?php
- /* good luck with rendering...  - mii 9/21/2024 /*
+// Rendering code maintained from the legacy project.
 if ((int)($_GET['function'] ?? 0) === 1) {
     require_once $_SERVER["DOCUMENT_ROOT"].'/api/web/config.php';
     
