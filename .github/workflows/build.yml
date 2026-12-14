@@ -63,7 +63,7 @@ jobs:
       - name: Import fresh database
         env:
           MYSQL_PWD: ci-root-password
-        run: mysql --host=127.0.0.1 --user=root jurobricks < database/fresh.sql
+        run: mysql --host=127.0.0.1 --user=root jurobrix < database/fresh.sql
 
       - name: Verify required application tables
         env:
@@ -72,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           for table in users sessions sitesettings badges badgesowned catalog friends messages; do
-            found=$(mysql --batch --skip-column-names --host=127.0.0.1 --user=root jurobricks \
+            found=$(mysql --batch --skip-column-names --host=127.0.0.1 --user=root jurobrix \
               -e "SHOW TABLES LIKE '$table'")
             if [[ "$found" != "$table" ]]; then
               echo "Missing required table: $table" >&2
