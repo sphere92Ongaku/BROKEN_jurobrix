@@ -306,9 +306,7 @@ $q->execute();
     
   </div>
 
-<?php } else { ?>
-  
-} ?>
+<?php } ?>
   <div style="clear: both;"></div>
   </div>
     </div>
