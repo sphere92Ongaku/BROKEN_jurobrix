@@ -175,7 +175,7 @@ $stmt = $con->prepare("
                 </div>
             </form>
       </div> </div> </div>
-       <?}?>
+       <?php } ?>
         
     
 
@@ -306,7 +306,7 @@ $q->execute();
     
   </div>
 
-<?} else {
+<?php } else { ?>
   
 } ?>
   <div style="clear: both;"></div>
