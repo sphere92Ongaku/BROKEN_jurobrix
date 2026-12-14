@@ -194,7 +194,7 @@ if (isset($_GET['RecipientID']) || isset($_GET['replyto'])) {
                 </div>
             </form>
       </div> </div> </div>
-       <?}?>
+       <?php } ?>
         
     
 
@@ -309,7 +309,7 @@ if (!$msg) {
     
   </div>
 
-<?}}?>
+<?php }} ?>
   <div style="clear: both;"></div>
   </div>
     </div>
