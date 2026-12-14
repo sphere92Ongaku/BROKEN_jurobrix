@@ -75,7 +75,7 @@ $notapproveditemsalready = $stmt->fetchColumn();
 <?php if(!isset($onlybanner)) { ?>
 <div id="Authentication">
 <?php if ($auth == false) { ?><a href="/Login/Default.aspx">Login</a><?php } ?>
-<?php if ($auth == true) { ?>Logged in as <?= htmlspecialchars($_USER['username']) ?>&nbsp;<strong>|</strong>&nbsp;<a href="/Logout.ashx">Logout</a><?php } ?>
+<?php if ($auth == true) { ?>Logged in as <?= htmlspecialchars($_USER['username']) ?>&nbsp;<strong>|</strong>&nbsp;<a href="/Logout.ashx?csrf_token=<?= rawurlencode(CSRF::generate('logout')); ?>">Logout</a><?php } ?>
 </div>
 <div id="Settings">
 <?php if ($auth == true && $_USER['USER_PERMISSIONS'] === 'Administrator') {
