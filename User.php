@@ -652,7 +652,7 @@ $blurbington = null;
 $skibidiend = date('Y-m-d H:i:s', strtotime('last Sunday'));
 $shitstart = date('Y-m-d H:i:s', strtotime('last Sunday - 1 week'));
   $bbcbigblackcock = $con->prepare("SELECT COUNT(*) FROM profileviews WHERE profile = :profile AND date BETWEEN :start_date AND :end_date");
- /* as you can see the goldblox src code is very interesting... - mii 9/21/2024 /* 
+ // Legacy source-code note retained from the original project. 
 $bbcbigblackcock->bindParam(':profile', $id, PDO::PARAM_INT);
 $bbcbigblackcock->bindParam(':start_date', $shitstart);
 $bbcbigblackcock->bindParam(':end_date', $skibidiend);
