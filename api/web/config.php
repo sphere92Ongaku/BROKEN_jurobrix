@@ -14,8 +14,14 @@ if ($copymaintenance == 1) {
     error_reporting(0);
 }
 function setSessionCookie($cookie) {
-    setcookie('GOLDBLOSECURITY', $cookie, time() + 31536000, '/');
-    setcookie('GOLDBLOSECURITY', $cookie, time() + 31536000, '.');
+    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    setcookie('GOLDBLOSECURITY', $cookie, [
+        'expires' => time() + 604800,
+        'path' => '/',
+        'secure' => $secure,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
 }
 function generateSessionCookie() {
     return bin2hex(random_bytes(100));
@@ -25,7 +31,7 @@ $local = false;
 $stmt = $con->query("SELECT * FROM sitesettings");
 $sitesettings = $stmt->fetch(PDO::FETCH_ASSOC);
 $current_page =  basename(dirname($_SERVER["PHP_SELF"]));
-if ($sitesettings['offline'] == 'true' && (!isset($_COOKIE['skibidi']) || $_COOKIE['skibidi'] != 'bussy')) {
+if ($sitesettings && $sitesettings['offline'] === 'true') {
    if (!in_array($current_page, ['asset', 'Thumbs', 'IDE', 'Info', 'Error'])) {
 $lol = array("europapa2", "tacos2", "holiday", "slimshady", "vacation", "zeus", "website", "faint", "thebadtouch", "rickandmorty", "redroubles");
 $lolran = $lol[array_rand($lol)];
@@ -208,7 +214,7 @@ if($_USER['filter'] == 0 && $auth == true) {
 }
  // just get rid of this if you dont use cloudflare or else it would just 500 on login - mii 9/21/2024 //
 if(!$local) {
-    $ip = $_SERVER['HTTP_CF_CONNECTING_IP']; 
+    $ip = $_SERVER['REMOTE_ADDR'] ?? ''; 
     function isVPN($ip) {
     try{
         if(in_array($ip, file($_SERVER["DOCUMENT_ROOT"]."/api/web/vpns.txt", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)))
@@ -238,7 +244,7 @@ echo('VPNS are not allowed.');
         $q->execute();
         $usr = $q->fetch();
         if($usr) {
-            if($usr['poisoned'] === 1)
+            if((int)$usr['poisoned'] === 1)
                 $ipBanned = true;
         }
     }
@@ -307,7 +313,7 @@ if ($_USER['BC'] == "BuildersClub" && $_USER['next_bc_reward'] < time()) {
             $q->bindParam(':userId', $_USER['id'], PDO::PARAM_INT);
             $q->execute();
 
-            if ($stmt->rowCount() == 0) {
+            if ($q->rowCount() == 0) {
                 $q = $con->prepare("INSERT INTO badgesowned (userid, badgeid) VALUES (:userId, :badgeId)");
                 $q->bindParam(':badgeId', $badgeId, PDO::PARAM_INT);
                 $q->bindParam(':userId', $_USER['id'], PDO::PARAM_INT);
