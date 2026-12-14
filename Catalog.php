@@ -204,10 +204,10 @@ $currentResults = array_slice($results, $offset, $resultsperpage);
   
   <?php $sel = '<img id="ctl00_cphGoldblox_rbxGames_MostPopularBullet" class="GamesBullet" src="/images/games_bullet.png" border="0"/>'; ?>
     <ul>
-      <li><?php if($mthing == "Top Favorites"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=TopFavorites&c=<?=( $bthing);?>"><?php if($mthing == "Top Favorites"){?><b><?}?>Top Favorites<?php if($mthing == "Top Favorites"){?></b><?}?></a></li>
-      <li><?php if($mthing == "Best Selling"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlTopFavorites" href="Catalog.aspx?m=BestSelling&c=<?=( $bthing);?>"><?php if($mthing == "Best Selling"){?><b><?}?>Best Selling<?php if($mthing == "Best Selling"){?></b><?}?></a></li>
-      <li><?php if($mthing == "Recently Updated"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlRecentlyUpdated" href="Catalog.aspx?m=RecentlyUpdated&c=<?=($bthing);?>"><?php if($mthing == "Recently Updated"){?><b><?}?>Recently Updated<?php if($mthing == "Recently Updated"){?></b><?}?></a></li>
-      <li><?php if($mthing == "For Sale"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlRecentlyUpdated" href="Catalog.aspx?m=ForSale&c=<?=($bthing);?>"><?php if($mthing == "For Sale"){?><b><?}?>For Sale<?php if($mthing == "For Sale"){?></b><?}?></a></li>
+      <li><?php if($mthing == "Top Favorites"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=TopFavorites&c=<?=( $bthing);?>"><?php if($mthing == "Top Favorites"){?><b><?php } ?>Top Favorites<?php if($mthing == "Top Favorites"){?></b><?php } ?></a></li>
+      <li><?php if($mthing == "Best Selling"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlTopFavorites" href="Catalog.aspx?m=BestSelling&c=<?=( $bthing);?>"><?php if($mthing == "Best Selling"){?><b><?php } ?>Best Selling<?php if($mthing == "Best Selling"){?></b><?php } ?></a></li>
+      <li><?php if($mthing == "Recently Updated"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlRecentlyUpdated" href="Catalog.aspx?m=RecentlyUpdated&c=<?=($bthing);?>"><?php if($mthing == "Recently Updated"){?><b><?php } ?>Recently Updated<?php if($mthing == "Recently Updated"){?></b><?php } ?></a></li>
+      <li><?php if($mthing == "For Sale"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlRecentlyUpdated" href="Catalog.aspx?m=ForSale&c=<?=($bthing);?>"><?php if($mthing == "For Sale"){?><b><?php } ?>For Sale<?php if($mthing == "For Sale"){?></b><?php } ?></a></li>
     <li><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="#">Public Domain</a></li>
     </ul>
     </div>
@@ -215,16 +215,16 @@ $currentResults = array_slice($results, $offset, $resultsperpage);
     <h4>Category</h4>
     <?php $sel2 = '<img id="ctl00_cphGoldblox_rbxGames_TimespanNowBullet" class="GamesBullet" src="/images/games_bullet.png" border="0"/>'; ?>
       <ul>
-      <li><?php if($tthing == "Heads"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=7"><?php if($tthing == "Heads"){?><b><?}?>Heads<?php if($tthing == "Heads"){?></b><?}?></a></li>
-      <li><?php if($tthing == "Faces"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=8"><?php if($tthing == "Faces"){?><b><?}?>Faces<?php if($tthing == "Faces"){?></b><?}?></a></li>
-      <li><?php if($tthing == "Hats"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=1"><?php if($tthing == "Hats"){?><b><?}?>Hats<?php if($tthing == "Hats"){?></b><?}?></a></li>
-      <li><?php if($tthing == "T-Shirts"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=2"><?php if($tthing == "T-Shirts"){?><b><?}?>T-Shirts<?php if($tthing == "T-Shirts"){?></b><?}?></a></li>
-      <li><?php if($tthing == "Shirts"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=5"><?php if($tthing == "Shirts"){?><b><?}?>Shirts<?php if($tthing == "Shirts"){?></b><?}?></a></li>
-      <li><?php if($tthing == "Pants"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=6"><?php if($tthing == "Pants"){?><b><?}?>Pants<?php if($tthing == "Pants"){?></b><?}?></a></li>
+      <li><?php if($tthing == "Heads"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=7"><?php if($tthing == "Heads"){?><b><?php } ?>Heads<?php if($tthing == "Heads"){?></b><?php } ?></a></li>
+      <li><?php if($tthing == "Faces"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=8"><?php if($tthing == "Faces"){?><b><?php } ?>Faces<?php if($tthing == "Faces"){?></b><?php } ?></a></li>
+      <li><?php if($tthing == "Hats"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=1"><?php if($tthing == "Hats"){?><b><?php } ?>Hats<?php if($tthing == "Hats"){?></b><?php } ?></a></li>
+      <li><?php if($tthing == "T-Shirts"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=2"><?php if($tthing == "T-Shirts"){?><b><?php } ?>T-Shirts<?php if($tthing == "T-Shirts"){?></b><?php } ?></a></li>
+      <li><?php if($tthing == "Shirts"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=5"><?php if($tthing == "Shirts"){?><b><?php } ?>Shirts<?php if($tthing == "Shirts"){?></b><?php } ?></a></li>
+      <li><?php if($tthing == "Pants"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=6"><?php if($tthing == "Pants"){?><b><?php } ?>Pants<?php if($tthing == "Pants"){?></b><?php } ?></a></li>
 
       
-        <li><?php if($tthing == "Decals"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= str_replace(' ', '', $mthing); ?>&c=4"><?php if($tthing == "Decals"){?><b><?}?>Decals<?php if($tthing == "Decals"){?></b><?}?></a></li>
-        <li><?php if($tthing == "Places"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= str_replace(' ', '', $mthing); ?>&c=20"><?php if($tthing == "Places"){?><b><?}?>Places<?php if($tthing == "Places"){?></b><?}?></a></li>
+        <li><?php if($tthing == "Decals"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= str_replace(' ', '', $mthing); ?>&c=4"><?php if($tthing == "Decals"){?><b><?php } ?>Decals<?php if($tthing == "Decals"){?></b><?php } ?></a></li>
+        <li><?php if($tthing == "Places"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= str_replace(' ', '', $mthing); ?>&c=20"><?php if($tthing == "Places"){?><b><?php } ?>Places<?php if($tthing == "Places"){?></b><?php } ?></a></li>
              
 
       
