@@ -441,7 +441,9 @@ $favorites = $favoritese->rowCount();
       <?php endif; ?>
       <span id="ctl00_cphGoldblox_rbxGames_HeaderPagerLabel">Page <?=$page;?> of <?=$numberofpages;?>:</span>
       
-      <?php if($page < $numberofpages){?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Catalog.aspx?m=<?=($mthing3);?>&c=<?=($bthing);?>&p=<?=$page +1;?>">Next <span class="NavigationIndicators">&gt;&gt;</span></a><?}?>
+      <?php if ($page < $numberofpages): ?>
+        <a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Catalog.aspx?m=<?= htmlspecialchars($mthing3, ENT_QUOTES, 'UTF-8'); ?>&amp;c=<?= htmlspecialchars($bthing, ENT_QUOTES, 'UTF-8'); ?>&amp;p=<?= $page + 1; ?>">Next <span class="NavigationIndicators">&gt;&gt;</span></a>
+      <?php endif; ?>
     </div><?php } ?>
   </div>
  
@@ -451,4 +453,4 @@ $favorites = $favoritese->rowCount();
   <div style="clear: both;"/>
 </div>
     </div>
-<? include 'api/web/footer.php'; ?>
+<?php include 'api/web/footer.php'; ?>
