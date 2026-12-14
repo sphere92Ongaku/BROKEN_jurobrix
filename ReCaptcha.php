@@ -87,8 +87,9 @@ class ReCaptcha
     private function _submitHTTPGet($path, $data)
     {
         $req = $this->_encodeQS($data);
-        $response = file_get_contents($path . $req);
-        return $response;
+        $context = stream_context_create(['http' => ['timeout' => 8]]);
+        $response = @file_get_contents($path . $req, false, $context);
+        return $response === false ? '' : $response;
     }
     /**
      * Calls the reCAPTCHA siteverify API to verify whether the user passes
@@ -117,9 +118,9 @@ class ReCaptcha
                 'response' => $response
             )
         );
-        $answers = json_decode($getResponse, true);
+        $answers = json_decode((string)$getResponse, true);
         $recaptchaResponse = new ReCaptchaResponse();
-        if (trim($answers ['success']) == true) {
+        if (is_array($answers) && !empty($answers['success'])) {
             $recaptchaResponse->success = true;
         } else {
             $recaptchaResponse->success = false;
