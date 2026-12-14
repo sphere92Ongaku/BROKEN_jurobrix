@@ -23,7 +23,11 @@ if($_REQUEST['Age'] != "Over12") {
     exit(header("location: /Error/Default.aspx"));
 }
 
-if($_SERVER["REQUEST_METHOD"] == "POST" ){
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    require_once $_SERVER["DOCUMENT_ROOT"] . "/api/web/CSRF.php";
+    if (!isset($_POST["csrf_token"]) || !CSRF::check($_POST["csrf_token"], "register")) {
+        $username_err = "<div style='color:red; text-align:center;'>Your form expired. Please refresh and try again.</div>";
+    } else {
     if(empty(trim($_POST["username"]))){
     $username_err = "<div style='color:red; text-align:right;'>Please enter a username.</div>";
 } elseif(!preg_match('/^[a-zA-Z0-9_]+$/', trim($_POST["username"]))){
@@ -67,14 +71,15 @@ if(empty(trim($_POST["password"]))){
 
 
 require_once $_SERVER["DOCUMENT_ROOT"]."/ReCaptcha.php";
-if (isset($_POST["g-recaptcha-response"])) {
+$response = null;
+if ($reCaptcha !== null && !empty($_POST["g-recaptcha-response"])) {
     $response = $reCaptcha->verifyResponse(
-        $_SERVER["REMOTE_ADDR"],
-        $_POST["g-recaptcha-response"]
+        $_SERVER["REMOTE_ADDR"] ?? "",
+        (string)$_POST["g-recaptcha-response"]
     );
 }
 
-if ($response != null && $response->success) {
+if ($response !== null && $response->success) {
     $captcha_completed = true;
 } else {
     $captcha_completed = false;
@@ -161,10 +166,13 @@ $expiretime = date('Y-m-d H:i:s', $time + (7 * 24 * 60 * 60));
         unset($stmt);
     }
 }}
+    }
+}
 unset($con);
 ?>
          
-          <form method="POST" action="<?php $_SERVER["PHP_SELF"]; ?>">
+          <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"], ENT_QUOTES, "UTF-8"); ?>">
+         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(CSRF::generate("register"), ENT_QUOTES, "UTF-8"); ?>">
          <div id="Registration">
       <div id="ctl00_cphGOLDBLOX_upAccountRegistration">
   
@@ -229,7 +237,7 @@ unset($con);
                 <div></div>
                 <div></div>
               </div>
-              <div class="g-recaptcha" data-sitekey="6Lf7ONkpAAAAAOLEVigMncOT1N9FiN9adLko-k12"></div>
+              <div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars($siteKey ?? "", ENT_QUOTES, "UTF-8"); ?>"></div>
             </fieldset>
           </div>
           <div class="Confirm">
