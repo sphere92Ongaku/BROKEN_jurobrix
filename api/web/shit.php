@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/secrets.php';
 
 	class context {
 
@@ -64,7 +65,8 @@ if ($sec < 60) {
 }
 		
 public static function sendDiscordMessage($message, $thumbnailUrl = null) {
-    $url = "https://discord.com/api/webhooks/1272164173761216574/qNgk5AC5_MgEuLr10JeOjqHokKx2xU5GVNExDvNNqM8nlB-_gp4DgPx-tS-jCYSpICrQ";
+    $url = jb_secret('DISCORD_WEBHOOK_URL', '');
+    if ($url === '') { return; }
 
     $dataArray = array('content' => $message, 'allowed_mentions' => [ "parse" => [] ]);
 
@@ -96,7 +98,8 @@ public static function sendDiscordMessage($message, $thumbnailUrl = null) {
 		}
 
 		public static function boughtitem($message, $thumbnailUrl = null) {
-    $url = "https://discord.com/api/webhooks/1272164173761216574/qNgk5AC5_MgEuLr10JeOjqHokKx2xU5GVNExDvNNqM8nlB-_gp4DgPx-tS-jCYSpICrQ";
+    $url = jb_secret('DISCORD_WEBHOOK_URL', '');
+    if ($url === '') { return; }
 
     $dataArray = array('content' => $message, 'allowed_mentions' => [ "parse" => [] ]);
 
@@ -125,7 +128,8 @@ public static function sendDiscordMessage($message, $thumbnailUrl = null) {
 
 		}
 	public static function rccthing($message, $thumbnailUrl = null) {
-    $url = "https://discord.com/api/webhooks/1272164173761216574/qNgk5AC5_MgEuLr10JeOjqHokKx2xU5GVNExDvNNqM8nlB-_gp4DgPx-tS-jCYSpICrQ";
+    $url = jb_secret('DISCORD_WEBHOOK_URL', '');
+    if ($url === '') { return; }
 
     $dataArray = array('content' => $message, 'allowed_mentions' => [ "parse" => [] ]);
 
@@ -154,7 +158,8 @@ public static function sendDiscordMessage($message, $thumbnailUrl = null) {
 
 		}
 	public static function commentlog($message, $thumbnailUrl = null) {
-    $url = "https://discord.com/api/webhooks/1272164173761216574/qNgk5AC5_MgEuLr10JeOjqHokKx2xU5GVNExDvNNqM8nlB-_gp4DgPx-tS-jCYSpICrQ";
+    $url = jb_secret('DISCORD_WEBHOOK_URL', '');
+    if ($url === '') { return; }
 
     $dataArray = array('content' => $message, 'allowed_mentions' => [ "parse" => [] ]);
 
@@ -183,7 +188,8 @@ public static function sendDiscordMessage($message, $thumbnailUrl = null) {
 
 		}
 	public static function userlog($message, $thumbnailUrl = null) {
-    $url = "https://discord.com/api/webhooks/1272164173761216574/qNgk5AC5_MgEuLr10JeOjqHokKx2xU5GVNExDvNNqM8nlB-_gp4DgPx-tS-jCYSpICrQ";
+    $url = jb_secret('DISCORD_WEBHOOK_URL', '');
+    if ($url === '') { return; }
 
     $dataArray = array('content' => $message, 'allowed_mentions' => [ "parse" => [] ]);
 
@@ -212,7 +218,8 @@ public static function sendDiscordMessage($message, $thumbnailUrl = null) {
 
 		}
 		public static function favoritelog($message, $thumbnailUrl = null) {
-    $url = "https://discord.com/api/webhooks/1272164173761216574/qNgk5AC5_MgEuLr10JeOjqHokKx2xU5GVNExDvNNqM8nlB-_gp4DgPx-tS-jCYSpICrQ";
+    $url = jb_secret('DISCORD_WEBHOOK_URL', '');
+    if ($url === '') { return; }
 
     $dataArray = array('content' => $message, 'allowed_mentions' => [ "parse" => [] ]);
 

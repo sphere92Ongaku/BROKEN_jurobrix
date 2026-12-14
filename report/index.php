@@ -107,7 +107,7 @@ try {
         ]);
 
         // webhook logic
-        $webhookUrl = "https://discord.com/api/webhooks/1272164173761216574/qNgk5AC5_MgEuLr10JeOjqHokKx2xU5GVNExDvNNqM8nlB-_gp4DgPx-tS-jCYSpICrQ";
+        $webhookUrl = jb_secret('DISCORD_WEBHOOK_URL', '');
         $reason = $comment;
         $embed = ["title" => "Report", "description" => "User [$user](http://www.rccs.lol/User.aspx?ID={$_USER['id']}) reported [$username2]($link2) for: \n$reason", "color" => hexdec("FF0000")];
         $data = ["embeds" => [$embed]];
