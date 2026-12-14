@@ -29,6 +29,7 @@ if ((int)($_GET['function'] ?? 0) === 1) {
     $itemsq->bindValue(':resultsPerPage', $resultsPerPage, PDO::PARAM_INT);
     $itemsq->execute();
     $items = $itemsq->fetchAll();
+    $counter = 0;
 
     // Get all items of the specified type
     $itemsaha = $con->prepare("SELECT * FROM owned_items WHERE ownerid = :ownerid AND type = :type ORDER BY id DESC");
@@ -49,14 +50,18 @@ if ((int)($_GET['function'] ?? 0) === 1) {
         $itemq->execute();
         $item = $itemq->fetch(PDO::FETCH_ASSOC);
 
-        $iteml = $con->prepare("SELECT * FROM users WHERE id = :creatorid");
+        if (!$item) {
+            continue;
+        }
+        $iteml = $con->prepare("SELECT username FROM users WHERE id = :creatorid");
         $iteml->bindParam(':creatorid', $item['creatorid'], PDO::PARAM_INT);
         $iteml->execute();
-        $_USER = $iteml->fetch(PDO::FETCH_ASSOC);
+        $creatorUser = $iteml->fetch(PDO::FETCH_ASSOC) ?: [];
 
-        $name = ($item['name']);
-        $creatorId = htmlspecialchars($item['creatorid']);
-        $creator = htmlspecialchars($_USER['username']);
+        $assetId = (int)$item['id'];
+        $name = htmlspecialchars((string)($item['name'] ?? ''), ENT_QUOTES, 'UTF-8');
+        $creatorId = (int)$item['creatorid'];
+        $creator = htmlspecialchars((string)($creatorUser['username'] ?? 'Unknown'), ENT_QUOTES, 'UTF-8');
 
         if ($counter % 4 === 0) {
             if ($counter > 0) {
@@ -70,10 +75,10 @@ if ((int)($_GET['function'] ?? 0) === 1) {
         <td valign='top'>
             <div class='Asset'>
                 <div class='AssetThumbnail'>
-                    <a id='AssetThumbnailHyperLink' title='click to wear'  href='javascript:void(0);'   onclick='wearitem({$item['id']});' style='display:inline-block; cursor:pointer; width: 110px; height: 110px; overflow: hidden;'>
-                        <img src='/Thumbs/Asset.ashx?assetId={$item['id']}&amp;isSmall' id='img' alt='{$name}' style='width: 110px; height: 110px; object-fit: cover; object-position: center center; border: 0;'>
+                    <a id='AssetThumbnailHyperLink' title='click to wear'  href='javascript:void(0);'   onclick='wearitem({$assetId});' style='display:inline-block; cursor:pointer; width: 110px; height: 110px; overflow: hidden;'>
+                        <img src='/Thumbs/Asset.ashx?assetId={$assetId}&amp;isSmall' id='img' alt='{$name}' style='width: 110px; height: 110px; object-fit: cover; object-position: center center; border: 0;'>
                     </a>
-                    <a href='javascript:void(0);' onclick='wearitem({$item['id']});' style='
+                    <a href='javascript:void(0);' onclick='wearitem({$assetId});' style='
     position: absolute;
     top: 1px;
     right: 1px;
@@ -83,7 +88,7 @@ if ((int)($_GET['function'] ?? 0) === 1) {
     font-weight:lighter;'>[ wear ]</a>
                 </div>
                 <div class='AssetDetails'>
-                    <div class='AssetName'><a id='ctl00_cphGoldblox_rbxUserAssetsPane_UserAssetsDataList_ctl06_AssetNameHyperLink' href='/Item.aspx?ID={$item['id']}'>{$name}</a></div>
+                    <div class='AssetName'><a id='ctl00_cphGoldblox_rbxUserAssetsPane_UserAssetsDataList_ctl06_AssetNameHyperLink' href='/Item.aspx?ID={$assetId}'>{$name}</a></div>
                     <div><span class='Detail' style='font-weight: bold;'>Creator:</span> <span class='Detail'><a id='ctl00_cphGoldblox_rbxCatalog_AssetsDataList_ctl00_GameCreatorHyperLink' href='/User.aspx?ID={$creatorId}'>{$creator}</a></span></div>
                 </div>
             </div>
@@ -184,22 +189,23 @@ require_once $_SERVER["DOCUMENT_ROOT"].'/api/web/config.php';
     } else {
          // Output table rows
     echo "<table><tbody>";
+    $counter = 0;
 
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             
             $itemthingy = $con->prepare("SELECT * FROM catalog WHERE id = :itemid");
             $itemthingy->execute([':itemid' => $row['itemid']]);
             $item = $itemthingy->fetch(PDO::FETCH_ASSOC);
-
+            if (!$item) { continue; }
 
             $creatorthingy = $con->prepare("SELECT * FROM users WHERE id = :creatorid");
             $creatorthingy->execute([':creatorid' => $item['creatorid']]);
             $creator = $creatorthingy->fetch(PDO::FETCH_ASSOC);
 
             $thumburl = "/Thumbs/Asset.ashx?assetId=" . $item['id'] . "&isSmall";
-            $name = $item['name'];
-            $creator = htmlspecialchars($creator['username']);
-            $creatorId = $item['creatorid'];
+            $name = htmlspecialchars((string)($item['name'] ?? ''), ENT_QUOTES, 'UTF-8');
+            $creator = htmlspecialchars((string)($creator['username'] ?? 'Unknown'), ENT_QUOTES, 'UTF-8');
+            $creatorId = (int)$item['creatorid'];
             $querytype = null;
             switch ($item['type']) {
                 case 'head': $type = "Head"; break;
