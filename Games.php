@@ -106,11 +106,11 @@ $thispagefirstresult = ($page - 1) * $resultsperpage;
                 <div id="ctl00_cphGoldblox_rbxGames_HeaderPagerPanel" class="HeaderPager">
                     <span id="ctl00_cphGoldblox_rbxCatalog_HeaderPagerLabel">
             <?php if ($page > 1) {
-                if ($numberofpages > 0) { ?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Games.aspx?m=<?= ($m) ; ?>&p=<?= $page - 1; ?>"><span class="NavigationIndicators"><<</span> Previous</a><? }
+                if ($numberofpages > 0) { ?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Games.aspx?m=<?= ($m) ; ?>&p=<?= $page - 1; ?>"><span class="NavigationIndicators"><<</span> Previous</a><?php }
             } ?>
             <span id="ctl00_cphGoldblox_rbxGames_HeaderPagerLabel">Page <?= $page; ?> of <?= $numberofpages; ?>:</span>
 
-            <?php if ($page < $numberofpages) { ?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Games.aspx?m=<?= ($m) ; ?>&p=<?= $page + 1; ?>">Next <span class="NavigationIndicators">&gt;&gt;</span></a><? } ?>
+            <?php if ($page < $numberofpages) { ?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Games.aspx?m=<?= ($m) ; ?>&p=<?= $page + 1; ?>">Next <span class="NavigationIndicators">&gt;&gt;</span></a><?php } ?>
 	        </div>
 
 	    
@@ -183,11 +183,11 @@ echo '</td>';
         <div id="ctl00_cphGoldblox_rbxGames_FooterPagerPanel" class="HeaderPager">
             
             <span id="ctl00_cphGoldblox_rbxCatalog_HeaderPagerLabel">   <?php if ($page > 1) {
-                if ($numberofpages > 0) { ?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Games.aspx?m=<?= ($m) ; ?>&p=<?= $page - 1; ?>"><span class="NavigationIndicators"><<</span> Previous</a><? }
+                if ($numberofpages > 0) { ?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Games.aspx?m=<?= ($m) ; ?>&p=<?= $page - 1; ?>"><span class="NavigationIndicators"><<</span> Previous</a><?php }
             } ?>
             <span id="ctl00_cphGoldblox_rbxGames_HeaderPagerLabel">Page <?= $page; ?> of <?= $numberofpages; ?>:</span>
 
-            <?php if ($page < $numberofpages) { ?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Games.aspx?m=<?= ($m) ; ?>&p=<?= $page + 1; ?>">Next <span class="NavigationIndicators">&gt;&gt;</span></a><? } ?>
+            <?php if ($page < $numberofpages) { ?><a id="ctl00_cphGoldblox_rbxGames_hlHeaderPager_Next" href="Games.aspx?m=<?= ($m) ; ?>&p=<?= $page + 1; ?>">Next <span class="NavigationIndicators">&gt;&gt;</span></a><?php } ?>
 	        
     </div>
 
