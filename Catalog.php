@@ -204,27 +204,25 @@ $currentResults = array_slice($results, $offset, $resultsperpage);
   
   <?php $sel = '<img id="ctl00_cphGoldblox_rbxGames_MostPopularBullet" class="GamesBullet" src="/images/games_bullet.png" border="0"/>'; ?>
     <ul>
-      <li><?php if($mthing == "Top Favorites"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=TopFavorites&c=<?=( $bthing);?>"><?php if($mthing == "Top Favorites"){?><b><?php } ?>Top Favorites<?php if($mthing == "Top Favorites"){?></b><?php } ?></a></li>
-      <li><?php if($mthing == "Best Selling"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlTopFavorites" href="Catalog.aspx?m=BestSelling&c=<?=( $bthing);?>"><?php if($mthing == "Best Selling"){?><b><?php } ?>Best Selling<?php if($mthing == "Best Selling"){?></b><?php } ?></a></li>
-      <li><?php if($mthing == "Recently Updated"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlRecentlyUpdated" href="Catalog.aspx?m=RecentlyUpdated&c=<?=($bthing);?>"><?php if($mthing == "Recently Updated"){?><b><?php } ?>Recently Updated<?php if($mthing == "Recently Updated"){?></b><?php } ?></a></li>
-      <li><?php if($mthing == "For Sale"){ echo $sel; }?><a id="ctl00_cphGoldblox_rbxGames_hlRecentlyUpdated" href="Catalog.aspx?m=ForSale&c=<?=($bthing);?>"><?php if($mthing == "For Sale"){?><b><?php } ?>For Sale<?php if($mthing == "For Sale"){?></b><?php } ?></a></li>
-    <li><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="#">Public Domain</a></li>
+      <li><?= $mthing === "Top Favorites" ? $sel : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=TopFavorites&amp;c=<?= (int)$bthing; ?>"><?= $mthing === "Top Favorites" ? '<b>' : ''; ?>Top Favorites<?= $mthing === "Top Favorites" ? '</b>' : ''; ?></a></li>
+      <li><?= $mthing === "Best Selling" ? $sel : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlTopFavorites" href="Catalog.aspx?m=BestSelling&amp;c=<?= (int)$bthing; ?>"><?= $mthing === "Best Selling" ? '<b>' : ''; ?>Best Selling<?= $mthing === "Best Selling" ? '</b>' : ''; ?></a></li>
+      <li><?= $mthing === "Recently Updated" ? $sel : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlRecentlyUpdated" href="Catalog.aspx?m=RecentlyUpdated&amp;c=<?= (int)$bthing; ?>"><?= $mthing === "Recently Updated" ? '<b>' : ''; ?>Recently Updated<?= $mthing === "Recently Updated" ? '</b>' : ''; ?></a></li>
+      <li><?= $mthing === "For Sale" ? $sel : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlRecentlyUpdated" href="Catalog.aspx?m=ForSale&amp;c=<?= (int)$bthing; ?>"><?= $mthing === "For Sale" ? '<b>' : ''; ?>For Sale<?= $mthing === "For Sale" ? '</b>' : ''; ?></a></li>
+      <li><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="#">Public Domain</a></li>
     </ul>
     </div>
     <div id="Category">
     <h4>Category</h4>
     <?php $sel2 = '<img id="ctl00_cphGoldblox_rbxGames_TimespanNowBullet" class="GamesBullet" src="/images/games_bullet.png" border="0"/>'; ?>
       <ul>
-      <li><?php if($tthing == "Heads"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=7"><?php if($tthing == "Heads"){?><b><?php } ?>Heads<?php if($tthing == "Heads"){?></b><?php } ?></a></li>
-      <li><?php if($tthing == "Faces"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=8"><?php if($tthing == "Faces"){?><b><?php } ?>Faces<?php if($tthing == "Faces"){?></b><?php } ?></a></li>
-      <li><?php if($tthing == "Hats"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=1"><?php if($tthing == "Hats"){?><b><?php } ?>Hats<?php if($tthing == "Hats"){?></b><?php } ?></a></li>
-      <li><?php if($tthing == "T-Shirts"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=2"><?php if($tthing == "T-Shirts"){?><b><?php } ?>T-Shirts<?php if($tthing == "T-Shirts"){?></b><?php } ?></a></li>
-      <li><?php if($tthing == "Shirts"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=5"><?php if($tthing == "Shirts"){?><b><?php } ?>Shirts<?php if($tthing == "Shirts"){?></b><?php } ?></a></li>
-      <li><?php if($tthing == "Pants"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?=($mthing3);?>&c=6"><?php if($tthing == "Pants"){?><b><?php } ?>Pants<?php if($tthing == "Pants"){?></b><?php } ?></a></li>
-
-      
-        <li><?php if($tthing == "Decals"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= str_replace(' ', '', $mthing); ?>&c=4"><?php if($tthing == "Decals"){?><b><?php } ?>Decals<?php if($tthing == "Decals"){?></b><?php } ?></a></li>
-        <li><?php if($tthing == "Places"){ echo $sel2; }?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= str_replace(' ', '', $mthing); ?>&c=20"><?php if($tthing == "Places"){?><b><?php } ?>Places<?php if($tthing == "Places"){?></b><?php } ?></a></li>
+      <li><?= $tthing === "Heads" ? $sel2 : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= rawurlencode($mthing3); ?>&amp;c=7"><?= $tthing === "Heads" ? '<b>' : ''; ?>Heads<?= $tthing === "Heads" ? '</b>' : ''; ?></a></li>
+      <li><?= $tthing === "Faces" ? $sel2 : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= rawurlencode($mthing3); ?>&amp;c=8"><?= $tthing === "Faces" ? '<b>' : ''; ?>Faces<?= $tthing === "Faces" ? '</b>' : ''; ?></a></li>
+      <li><?= $tthing === "Hats" ? $sel2 : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= rawurlencode($mthing3); ?>&amp;c=1"><?= $tthing === "Hats" ? '<b>' : ''; ?>Hats<?= $tthing === "Hats" ? '</b>' : ''; ?></a></li>
+      <li><?= $tthing === "T-Shirts" ? $sel2 : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= rawurlencode($mthing3); ?>&amp;c=2"><?= $tthing === "T-Shirts" ? '<b>' : ''; ?>T-Shirts<?= $tthing === "T-Shirts" ? '</b>' : ''; ?></a></li>
+      <li><?= $tthing === "Shirts" ? $sel2 : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= rawurlencode($mthing3); ?>&amp;c=5"><?= $tthing === "Shirts" ? '<b>' : ''; ?>Shirts<?= $tthing === "Shirts" ? '</b>' : ''; ?></a></li>
+      <li><?= $tthing === "Pants" ? $sel2 : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= rawurlencode($mthing3); ?>&amp;c=6"><?= $tthing === "Pants" ? '<b>' : ''; ?>Pants<?= $tthing === "Pants" ? '</b>' : ''; ?></a></li>
+      <li><?= $tthing === "Decals" ? $sel2 : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= rawurlencode($mthing3); ?>&amp;c=4"><?= $tthing === "Decals" ? '<b>' : ''; ?>Decals<?= $tthing === "Decals" ? '</b>' : ''; ?></a></li>
+      <li><?= $tthing === "Places" ? $sel2 : ''; ?><a id="ctl00_cphGoldblox_rbxGames_hlMostPopular" href="Catalog.aspx?m=<?= rawurlencode($mthing3); ?>&amp;c=20"><?= $tthing === "Places" ? '<b>' : ''; ?>Places<?= $tthing === "Places" ? '</b>' : ''; ?></a></li>
              
 
       
