@@ -128,4 +128,4 @@ class ReCaptcha
         return $recaptchaResponse;
     }
 }
-$reCaptcha = new ReCaptcha($secret);
+$reCaptcha = ($secret !== '') ? new ReCaptcha($secret) : null;
