@@ -7,6 +7,6 @@ RewriteRule ^(.*)\.ashx$ $1 [L]
 RewriteRule ^(.*)\.asmx$ $1 [L]
 RewriteRule ^(.*)\.html$ $1 [L]
 RewriteRule ^(.*)\.htm$ $1 [L]
-RewriteCond %{HTTP_HOST} !^www. [NC]
-RewriteRule ^(.*)$ http://www.%{HTTP_HOST}/$1 [R=301,L]
+# Configure the canonical host and HTTPS redirect in the hosting environment.
+# Avoid forcing every custom domain through an insecure www HTTP redirect.
 ErrorDocument 404 /Error/Default.php
