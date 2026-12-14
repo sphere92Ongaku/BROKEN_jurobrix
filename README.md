@@ -1,8 +1,7 @@
 
 
 
-
-![enter image description here](images/GOLDBLOX.png)
+#  JUROBRIX
 
 
 
