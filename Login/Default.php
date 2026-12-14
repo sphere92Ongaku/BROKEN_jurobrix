@@ -8,10 +8,10 @@ if ($auth) {
   
 exit;
 }
- if($_SERVER["REQUEST_METHOD"] === "POST"  && $auth == false && isset($_REQUEST["csrf_token"])) {
-    if(CSRF::check($_REQUEST["csrf_token"])) {
-    $username = htmlspecialchars($_REQUEST['UserName']);
-    $password = htmlspecialchars($_REQUEST['Password']);
+ if($_SERVER["REQUEST_METHOD"] === "POST"  && $auth == false && isset($_POST["csrf_token"])) {
+    if(CSRF::check($_POST["csrf_token"])) {
+    $username = trim((string)($_POST['UserName'] ?? ''));
+    $password = (string)($_POST['Password'] ?? '');
 
     if (empty($username) || empty($password)) {
       $errorMsg = "<div style='color:red; text-align:center;'>Username or password incorrect</div>";
@@ -57,12 +57,12 @@ if ($user && password_verify($password, $user['password'])) {
       <h3>Log In</h3>
    
       <?= $errorMsg; ?>
-<div class="AspNet-Login"><div style="color:red; text-align:center;"></div><form method="POST" action="<?php $_SERVER["PHP_SELF"]; ?>">
+<div class="AspNet-Login"><div style="color:red; text-align:center;"></div><form method="POST" action="">
        <input type="hidden" name="csrf_token" value="<?php echo CSRF::generate(); ?>">
   <div class="AspNet-Login-UserPanel">
     <label for="ctl00_cphGoldblox_lGoldbloxLogin_UserName" class="TextboxLabel"><em>U</em>ser Name:</label>
     <input type="text" id="ctl00_cphGoldblox_lGoldbloxLogin_UserName" name="UserName" value="<?php if(!empty($username)) {  ?>
-<?php echo $username ?>
+<?php echo htmlspecialchars($username ?? "", ENT_QUOTES, "UTF-8"); ?>
 <?php } ?>
 " accesskey="u">&nbsp;
   </div>
