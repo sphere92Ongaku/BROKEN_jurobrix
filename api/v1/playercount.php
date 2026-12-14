@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../web/secrets.php';
 header("Content-type: text/plain");
 include "../../api/web/config.php";
 $allowedUserAgent = 'Goldblox';
@@ -13,7 +14,10 @@ if (empty($action)) {
   die("actionactionactionactionactionactionaction");
 }
 try {
-    $con = new PDO("mysql:host=localhost;dbname=whale;charset=utf8", "whale", "726038cacc24c8");
+    // Credentials come from api/web/config.local.php. PLAYERCOUNT_* are optional overrides;
+    // without them this uses the main DB account.
+    $dsn = jb_secret('PLAYERCOUNT_DB_DSN', 'mysql:host=' . jb_secret('DB_SERVER') . ';dbname=' . jb_secret('DB_NAME'));
+    $con = new PDO($dsn, jb_secret('PLAYERCOUNT_DB_USER', jb_secret('DB_USERNAME')), jb_secret('PLAYERCOUNT_DB_PASSWORD', jb_secret('DB_PASSWORD')));
     $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
   switch ($action) {
     case 'PlayerAdded':

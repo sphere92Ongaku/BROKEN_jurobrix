@@ -1,8 +1,9 @@
 <?php
-define('DB_SERVER', 'useserv00fordeath');
-define('DB_USERNAME', 'username');
-define('DB_PASSWORD', 'password');
-define('DB_NAME', 'databasename');
+require_once __DIR__ . '/secrets.php';
+define('DB_SERVER', jb_secret('DB_SERVER'));
+define('DB_USERNAME', jb_secret('DB_USERNAME'));
+define('DB_PASSWORD', jb_secret('DB_PASSWORD'));
+define('DB_NAME', jb_secret('DB_NAME'));
 try {
     $con = new PDO("mysql:host=" . DB_SERVER . ";dbname=" . DB_NAME, DB_USERNAME, DB_PASSWORD, [ PDO::ATTR_PERSISTENT => true ]);
     $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

@@ -2,6 +2,7 @@
 
 include $_SERVER["DOCUMENT_ROOT"]."/api/web/header.php";
 include $_SERVER["DOCUMENT_ROOT"]."/api/web/db.php";
+require_once $_SERVER["DOCUMENT_ROOT"]."/api/web/upload_guard.php";
 
 if($_USER['USER_PERMISSIONS'] !== "Administrator"){
 	header("Location: /Error/Default.aspx");
@@ -10,6 +11,12 @@ if($_USER['USER_PERMISSIONS'] !== "Administrator"){
 
 if (isset($_POST['upload'])) {
     $myid = $_USER['id'];
+
+    // Validate the upload before touching the database or disk.
+    if (!empty($_FILES['decal']['tmp_name']) && !jb_upload_is_image($_FILES['decal']['tmp_name'])) {
+        http_response_code(400);
+        exit("Invalid decal upload: must be an image.");
+    }
   
     // Handle Decal
      $decalq = mysqli_query($link, "INSERT INTO catalog (name, description, creatorid, buywith, price, type, isoffsale, moderation) VALUES ('Decal', 'Decal', '1', 'tix', '0', 'asset', '1', 'accepted')") or die(mysqli_error($link));

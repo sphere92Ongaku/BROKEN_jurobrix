@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__ . '/secrets.php';
 // AMAZING site works! (db connection)
-define('DBS', 'databaseserver');
-define('DBU', 'databaseusername');
-define('DBP', 'databasepassword');
-define('DBN', 'databasename');
+define('DBS', jb_secret('DB_SERVER'));
+define('DBU', jb_secret('DB_USERNAME'));
+define('DBP', jb_secret('DB_PASSWORD'));
+define('DBN', jb_secret('DB_NAME'));
 try {
 $link = mysqli_connect(DBS, DBU, DBP, DBN);
 $conn = $link;

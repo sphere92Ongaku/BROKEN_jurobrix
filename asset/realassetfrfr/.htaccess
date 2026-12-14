@@ -1,0 +1,16 @@
+# Stored assets are data, never code. Do not run or serve PHP from this folder.
+# (asset/index.php reads these files from disk, so this does not affect serving.)
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php[0-9]?|phtml|phar)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>

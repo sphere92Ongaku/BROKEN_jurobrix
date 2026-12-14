@@ -1,6 +1,9 @@
 <?php
+require_once __DIR__ . '/api/web/secrets.php';
 $siteKey = "aaaaaaaa";
-$secret = "aaaaaaaaaa";
+// Set RECAPTCHA_SECRET in api/web/config.local.php. The old placeholder is only
+// a fallback so pages don't hard-die before it is configured.
+$secret = jb_secret('RECAPTCHA_SECRET', "aaaaaaaaaa");
 /**
  * This is a PHP library that handles calling reCAPTCHA.
  *    - Documentation and latest version
