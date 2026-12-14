@@ -356,7 +356,7 @@ if ($_USER['BC'] == "BuildersClub" && $_USER['next_bc_reward'] < time()) {
         $q = $con->prepare("SELECT * FROM badgesowned WHERE userid = :userId AND badgeid = 13");
         $q->bindParam(':userId', $_USER['id'], PDO::PARAM_INT);
         $q->execute();
-        if ($stmt->rowCount() == 0) {
+        if ($q->rowCount() == 0) {
             $q = $con->prepare("INSERT INTO badgesowned (userid, badgeid) VALUES (:userId, 13)");
             $q->bindParam(':userId', $_USER['id'], PDO::PARAM_INT);
             $q->execute();
